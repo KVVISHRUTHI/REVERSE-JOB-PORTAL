@@ -2,7 +2,6 @@ package com.example.backend.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.backend.entity.Skill;
@@ -15,29 +14,52 @@ import com.example.backend.repository.StudentSkillRepository;
 @Service
 public class StudentSkillService {
 
-    @Autowired
-    private StudentSkillRepository ssRepo;
+    private final StudentSkillRepository ssRepo;
+    private final StudentRepository studentRepo;
+    private final SkillRepository skillRepo;
 
-    @Autowired
-    private StudentRepository studentRepo;
+    public StudentSkillService(StudentSkillRepository ssRepo,
+                               StudentRepository studentRepo,
+                               SkillRepository skillRepo) {
+        this.ssRepo = ssRepo;
+        this.studentRepo = studentRepo;
+        this.skillRepo = skillRepo;
+    }
 
-    @Autowired
-    private SkillRepository skillRepo;
-
+    
     public List<StudentSkill> getAll() {
         return ssRepo.findAll();
     }
 
+    
     public StudentSkill create(int stdId, int skillId, String level) {
 
-        Student student = studentRepo.findById(stdId).get();
-        Skill skill = skillRepo.findById(skillId).get();
+        
+        Student student = studentRepo.findById(stdId)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
 
-        StudentSkill ss = new StudentSkill(student, skill, level);
-        return ssRepo.save(ss);
+        Skill skill = skillRepo.findById(skillId)
+                .orElseThrow(() -> new RuntimeException("Skill not found"));
+
+        
+        StudentSkill ss = new StudentSkill();
+        ss.setStudent(student);
+        ss.setSkill(skill);
+        ss.setProficiencyLevel(level);
+
+        
+        StudentSkill saved = ssRepo.save(ss);
+
+        
+        return ssRepo.findById(saved.getId())
+                .orElseThrow(() -> new RuntimeException("Saved record not found"));
     }
 
+    // DELETE
     public void delete(int id) {
+        if (!ssRepo.existsById(id)) {
+            throw new RuntimeException("StudentSkill not found");
+        }
         ssRepo.deleteById(id);
     }
 }

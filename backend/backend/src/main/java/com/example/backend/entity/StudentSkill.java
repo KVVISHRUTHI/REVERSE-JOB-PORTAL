@@ -24,21 +24,10 @@ public class StudentSkill {
     @JoinColumn(name = "skill_id")
     private Skill skill;
 
-    public StudentSkill() {
-    }
-
-    public StudentSkill(Student student, Skill skill, String proficiencyLevel) {
-        this.student = student;
-        this.skill = skill;
-        this.proficiencyLevel = proficiencyLevel;
-    }
+    public StudentSkill() {}
 
     public int getId() {
         return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getProficiencyLevel() {

@@ -4,16 +4,9 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import lombok.Data;
+import jakarta.persistence.*;
 
 @Entity
-@Data
 public class Student {
 
     @Id
@@ -33,4 +26,70 @@ public class Student {
     @JsonIgnore
     @OneToMany(mappedBy = "student")
     private List<Offer> offers;
+
+    // ===== GETTERS & SETTERS =====
+
+    public int getStdId() {
+        return stdId;
+    }
+
+    public void setStdId(int stdId) {
+        this.stdId = stdId;
+    }
+
+    public String getStdName() {
+        return stdName;
+    }
+
+    public void setStdName(String stdName) {
+        this.stdName = stdName;
+    }
+
+    public String getStdEmail() {
+        return stdEmail;
+    }
+
+    public void setStdEmail(String stdEmail) {
+        this.stdEmail = stdEmail;
+    }
+
+    public String getStdAddress() {
+        return stdAddress;
+    }
+
+    public void setStdAddress(String stdAddress) {
+        this.stdAddress = stdAddress;
+    }
+
+    public String getGithubLink() {
+        return githubLink;
+    }
+
+    public void setGithubLink(String githubLink) {
+        this.githubLink = githubLink;
+    }
+
+    public String getLinkedinLink() {
+        return linkedinLink;
+    }
+
+    public void setLinkedinLink(String linkedinLink) {
+        this.linkedinLink = linkedinLink;
+    }
+
+    public List<StudentSkill> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<StudentSkill> skills) {
+        this.skills = skills;
+    }
+
+    public List<Offer> getOffers() {
+        return offers;
+    }
+
+    public void setOffers(List<Offer> offers) {
+        this.offers = offers;
+    }
 }
